@@ -48,13 +48,18 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    public function isSurveyOfficer(): bool
+    {
+        return in_array($this->role, ['survey_officer', 'field_officer']);
+    }
+
     public function isFieldOfficer(): bool
     {
-        return $this->role === 'field_officer';
+        return $this->isSurveyOfficer();
     }
 
     public function isPrivileged(): bool
     {
-        return in_array($this->role, ['admin', 'field_officer']);
+        return $this->isAdmin() || $this->isSurveyOfficer();
     }
 }

@@ -1,16 +1,16 @@
 @extends('layouts.dashboard')
-@section('title', 'Dashboard')
-@section('page-title', 'My Dashboard')
+@section('title', __('messages.dashboard'))
+@section('page-title', __('messages.my_dashboard'))
 
 @section('content')
 <div class="row g-4 mb-4">
     <!-- Stats -->
     @php
     $statCards = [
-        ['label'=>'Total Listings','value'=>$stats['total'],'icon'=>'card-list','bg'=>'primary'],
-        ['label'=>'Approved','value'=>$stats['approved'],'icon'=>'check-circle-fill','bg'=>'success'],
-        ['label'=>'Pending','value'=>$stats['pending'],'icon'=>'clock-fill','bg'=>'warning'],
-        ['label'=>'Views','value'=>$stats['views'],'icon'=>'eye-fill','bg'=>'info'],
+        ['label'=>__('messages.total_listings'),'value'=>$stats['total'],'icon'=>'card-list','bg'=>'primary'],
+        ['label'=>__('messages.approved'),'value'=>$stats['approved'],'icon'=>'check-circle-fill','bg'=>'success'],
+        ['label'=>__('messages.pending'),'value'=>$stats['pending'],'icon'=>'clock-fill','bg'=>'warning'],
+        ['label'=>__('messages.views'),'value'=>$stats['views'],'icon'=>'eye-fill','bg'=>'info'],
     ];
     @endphp
     @foreach($statCards as $s)
@@ -29,9 +29,9 @@
 <!-- Recent Listings -->
 <div class="card">
     <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-        <h6 class="mb-0 fw-bold">Recent Listings</h6>
+        <h6 class="mb-0 fw-bold">{{ __('messages.recent_listings') }}</h6>
         <a href="{{ route('dashboard.animals.create') }}" class="btn btn-primary btn-sm">
-            <i class="bi bi-plus-lg"></i> Post Animal
+            <i class="bi bi-plus-lg"></i> {{ __('messages.post_animal') }}
         </a>
     </div>
     <div class="card-body p-0">
@@ -40,12 +40,12 @@
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>Image</th>
-                        <th>Title</th>
-                        <th>Category</th>
-                        <th>Price</th>
-                        <th>Status</th>
-                        <th>Actions</th>
+                        <th>{{ __('messages.image') }}</th>
+                        <th>{{ __('messages.title') }}</th>
+                        <th>{{ __('messages.category') }}</th>
+                        <th>{{ __('messages.price') }}</th>
+                        <th>{{ __('messages.status') }}</th>
+                        <th>{{ __('messages.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>

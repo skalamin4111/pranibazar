@@ -36,6 +36,6 @@ class RegisterController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('dashboard.index')->with('success', 'Welcome to QurbaniPosu!');
+        return redirect()->route('dashboard.index')->with('success', 'Welcome to PraniBazar!');
     }
 }

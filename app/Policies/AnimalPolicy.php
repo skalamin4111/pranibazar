@@ -13,7 +13,7 @@ class AnimalPolicy
      */
     public function view(?User $user, Animal $animal): bool
     {
-        // Field officers and admins can view any listing (even pending/rejected)
+        // Survey officers and admins can view any listing (even pending/rejected)
         if ($user && $user->isPrivileged()) {
             return true;
         }

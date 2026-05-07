@@ -69,7 +69,7 @@
                     </div>
                     <div class="col-md-4">
                         <label class="text-muted small text-uppercase fw-semibold d-block">Health Condition</label>
-                        <span class="badge bg-success text-white">{{ $animal->health_condition ?: 'Normal' }}</span>
+                        <span class="badge bg-success text-white">{{ $animal->health_condition ?: 'Medium' }}</span>
                     </div>
                 </div>
             </div>
@@ -135,8 +135,8 @@
                     <div>
                         <div class="fw-bold">{{ $animal->user->name }}</div>
                         <div class="text-muted small">Registered: {{ $animal->user->created_at->format('M Y') }}</div>
-                        @if($animal->user->isFieldOfficer())
-                        <div class="badge bg-info text-white mt-1"><i class="bi bi-shield-check"></i> Field Officer</div>
+                        @if($animal->user->isSurveyOfficer())
+                        <div class="badge bg-info text-white mt-1"><i class="bi bi-shield-check"></i> Survey Officer</div>
                         @endif
                     </div>
                 </div>

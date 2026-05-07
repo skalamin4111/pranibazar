@@ -15,9 +15,9 @@
 
     <div class="card-body d-flex flex-column p-3">
         <div class="d-flex justify-content-between align-items-start mb-1">
-            <span class="badge-category">{{ $animal->category->icon ?? '' }} {{ $animal->category->name ?? 'Animal' }}</span>
+            <span class="badge-category">{{ $animal->category->icon ?? '' }} {{ $animal->category->name ?? __('messages.animal') }}</span>
             @if($animal->location)
-            <small class="text-muted"><i class="bi bi-geo-alt-fill text-danger"></i> {{ $animal->location->union_name }}, Ward {{ $animal->location->ward }}</small>
+            <small class="text-muted"><i class="bi bi-geo-alt-fill text-danger"></i> {{ $animal->location->union_name }}, {{ __('messages.ward') }} {{ $animal->location->ward }}</small>
             @endif
         </div>
 
@@ -30,7 +30,7 @@
         <div class="text-muted small mb-2">
             @if($animal->breed) <span>{{ $animal->breed }}</span> · @endif
             <span>{{ $animal->age_string }}</span>
-            @if($animal->weight_kg) · <span>{{ $animal->weight_kg }} kg</span> @endif
+            @if($animal->weight_kg) · <span>{{ $animal->weight_kg }} {{ __('messages.kg') }}</span> @endif
         </div>
 
         <div class="mt-auto d-flex justify-content-between align-items-center">

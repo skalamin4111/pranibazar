@@ -12,6 +12,8 @@ class Animal extends Model
 
     protected $fillable = [
         'user_id',
+        'farmer_id',
+        'unique_id',
         'category_id',
         'location_id',
         'title',
@@ -19,8 +21,14 @@ class Animal extends Model
         'breed',
         'age_years',
         'age_months',
+        'teeth_count',
+        'length',
+        'chest_girth',
         'weight_kg',
+        'weight_mon',
+        'estimated_meat_kg',
         'price',
+        'platform_charge',
         'description',
         'phone',
         'whatsapp',
@@ -29,11 +37,18 @@ class Animal extends Model
         'size',
         'body_color',
         'health_condition',
+        'farmer_agreed_platform_charge',
     ];
 
     protected $casts = [
         'price' => 'decimal:2',
+        'length' => 'decimal:2',
+        'chest_girth' => 'decimal:2',
         'weight_kg' => 'decimal:2',
+        'weight_mon' => 'decimal:2',
+        'estimated_meat_kg' => 'decimal:2',
+        'platform_charge' => 'decimal:2',
+        'farmer_agreed_platform_charge' => 'boolean',
     ];
 
     public function sluggable(): array
@@ -56,6 +71,11 @@ class Animal extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function farmer()
+    {
+        return $this->belongsTo(Farmer::class);
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -73,7 +93,9 @@ class Animal extends Model
 
     public function primaryImage()
     {
-        return $this->hasOne(AnimalImage::class)->where('is_primary', true);
+        return $this->hasOne(AnimalImage::class)
+            ->orderByDesc('is_primary')
+            ->orderBy('id');
     }
 
     public function reports()
@@ -101,9 +123,9 @@ class Animal extends Model
     public function getAgeStringAttribute(): string
     {
         $parts = [];
-        if ($this->age_years > 0) $parts[] = $this->age_years . ' Year' . ($this->age_years > 1 ? 's' : '');
-        if ($this->age_months > 0) $parts[] = $this->age_months . ' Month' . ($this->age_months > 1 ? 's' : '');
-        return implode(' ', $parts) ?: 'N/A';
+        if ($this->age_years > 0) $parts[] = $this->age_years . ' ' . trans_choice('messages.years', $this->age_years);
+        if ($this->age_months > 0) $parts[] = $this->age_months . ' ' . trans_choice('messages.months', $this->age_months);
+        return implode(' ', $parts) ?: __('messages.na');
     }
 
     public function getWhatsappUrlAttribute(): string
@@ -112,7 +134,7 @@ class Animal extends Model
         if (str_starts_with($number, '0')) {
             $number = '88' . $number;
         }
-        $message = urlencode("Hello, I'm interested in your listing: {$this->title} on QurbaniPosu.");
+        $message = urlencode("Hello, I'm interested in your listing: {$this->title} on PraniBazar.");
         return "https://wa.me/{$number}?text={$message}";
     }
 }

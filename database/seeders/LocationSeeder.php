@@ -12,9 +12,20 @@ class LocationSeeder extends Seeder
         Location::query()->delete();
 
         $unions = [
-            "Dumuria", "Maguraghona", "Bhandarpara", "Sahos", "Rudaghara", 
-            "Gutudia", "Shovna", "Kharnia", "Atalia", "Dhamalia", 
-            "Magurkhali", "Raghunathpur", "Rangpur", "Sharafpur"
+            'ধামালিয়া ইউনিয়ন',
+            'রঘুনাথপুর ইউনিয়ন',
+            'রুদাঘরা ইউনিয়ন',
+            'খর্ণিয়া ইউনিয়ন',
+            'আটলিয়া ইউনিয়ন',
+            'মাগুরাঘোনা ইউনিয়ন',
+            'শোভনা ইউনিয়ন',
+            'শরাফপুর ইউনিয়ন',
+            'সাহস ইউনিয়ন',
+            'ভান্ডারপাড়া ইউনিয়ন',
+            'ডুমুরিয়া ইউনিয়ন',
+            'রংপুর ইউনিয়ন',
+            'গুটুদিয়া ইউনিয়ন',
+            'মাগুরখালী ইউনিয়ন',
         ];
 
         foreach ($unions as $union) {

@@ -8,7 +8,7 @@
                 <div class="card-body p-4">
                     <div class="text-center mb-4">
                         <h2 class="fw-bold">Welcome back</h2>
-                        <p class="text-muted">Login to your QurbaniPosu account</p>
+                        <p class="text-muted">Login to your PraniBazar account</p>
                     </div>
 
                     <form method="POST" action="{{ route('login') }}">

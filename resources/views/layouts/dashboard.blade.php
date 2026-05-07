@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Dashboard') | QurbaniPosu</title>
+    <title>@yield('title', __('messages.dashboard')) | PraniBazar</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -95,23 +95,29 @@
     <div class="btn-close-sidebar d-md-none" onclick="toggleSidebar()">
         <i class="bi bi-x-lg"></i>
     </div>
-    <a href="{{ route('home') }}" class="sidebar-brand">🐄 Qurbani<span>Posu</span></a>
+    <a href="{{ route('home') }}" class="sidebar-brand">🐄 Prani<span>Bazar</span></a>
     <nav class="nav flex-column">
         <a href="{{ route('dashboard.index') }}" class="nav-link {{ request()->routeIs('dashboard.index') ? 'active' : '' }}">
-            <i class="bi bi-speedometer2"></i> Dashboard
+            <i class="bi bi-speedometer2"></i> {{ __('messages.dashboard') }}
         </a>
         <a href="{{ route('dashboard.animals.index') }}" class="nav-link {{ request()->routeIs('dashboard.animals.*') ? 'active' : '' }}">
-            <i class="bi bi-list-ul"></i> My Listings
+            <i class="bi bi-list-ul"></i> {{ __('messages.my_listings') }}
         </a>
         <a href="{{ route('dashboard.animals.create') }}" class="nav-link {{ request()->routeIs('dashboard.animals.create') ? 'active' : '' }}">
-            <i class="bi bi-plus-circle"></i> Post Animal
+            <i class="bi bi-plus-circle"></i> {{ __('messages.post_animal') }}
         </a>
+        @if(auth()->user()->isAdmin() || auth()->user()->isSurveyOfficer())
         <hr class="border-secondary mx-3">
-        <a href="{{ route('home') }}" class="nav-link"><i class="bi bi-house"></i> Public Site</a>
+        <a href="{{ route('farmers.index') }}" class="nav-link {{ request()->routeIs('farmers.*') ? 'active' : '' }}">
+            <i class="bi bi-person-lines-fill"></i> {{ __('messages.manage_farmers') }}
+        </a>
+        @endif
+        <hr class="border-secondary mx-3">
+        <a href="{{ route('home') }}" class="nav-link"><i class="bi bi-house"></i> {{ __('messages.public_site') }}</a>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button class="nav-link w-100 text-start bg-transparent border-0 text-danger">
-                <i class="bi bi-box-arrow-right"></i> Logout
+                <i class="bi bi-box-arrow-right"></i> {{ __('messages.logout') }}
             </button>
         </form>
     </nav>
@@ -123,8 +129,17 @@
         <button class="btn btn-sm btn-outline-secondary d-md-none me-3" onclick="toggleSidebar()">
             <i class="bi bi-list"></i>
         </button>
-        <div class="fw-semibold text-muted">@yield('page-title', 'Dashboard')</div>
-        <div class="d-flex align-items-center gap-2">
+        <div class="fw-semibold text-muted">@yield('page-title', __('messages.dashboard'))</div>
+        <div class="d-flex align-items-center gap-3">
+            <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-translate"></i> {{ app()->getLocale() == 'bn' ? 'বাংলা' : 'English' }}
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item {{ app()->getLocale() == 'bn' ? 'active' : '' }}" href="{{ route('lang.switch', 'bn') }}">বাংলা (Bangla)</a></li>
+                    <li><a class="dropdown-item {{ app()->getLocale() == 'en' ? 'active' : '' }}" href="{{ route('lang.switch', 'en') }}">English</a></li>
+                </ul>
+            </div>
             <span class="text-muted small">{{ auth()->user()->name }}</span>
         </div>
     </div>

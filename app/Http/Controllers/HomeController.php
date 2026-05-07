@@ -20,10 +20,7 @@ class HomeController extends Controller
             $q->where('status', 'approved');
         }])->get();
 
-        $unions = Location::select('union_name')->distinct()->orderBy('union_name')->pluck('union_name');
-        $wards = Location::select('ward')->distinct()->orderBy('ward')->pluck('ward');
-
-        return view('home.index', compact('latestAnimals', 'categories', 'unions', 'wards'));
+        return view('home.index', compact('latestAnimals', 'categories'));
     }
 
     public function search(Request $request)
@@ -86,7 +83,7 @@ class HomeController extends Controller
         $wards = Location::select('ward')->distinct()->orderBy('ward')->pluck('ward');
         
         $sizes = ['Small', 'Medium', 'Large', 'Extra Large'];
-        $healthConditions = ['Excellent', 'Good', 'Fair'];
+        $healthConditions = ['Lean', 'Medium', 'Fattened'];
 
         return view('search.index', compact('animals', 'categories', 'unions', 'wards', 'sizes', 'healthConditions'));
     }

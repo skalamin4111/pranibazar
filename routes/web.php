@@ -1,8 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin;
-use App\Http\Controllers\Admin\FieldOfficerController;
+use App\Http\Controllers\Admin\SurveyOfficerController;
 use App\Http\Controllers\AnimalController;
+use App\Http\Controllers\FarmerController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Dashboard;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/lang/{locale}', [\App\Http\Controllers\LocalizationController::class, 'switch'])->name('lang.switch');
 Route::get('/search', [HomeController::class, 'search'])->name('search');
 Route::get('/category/{category:slug}', [HomeController::class, 'byCategory'])->name('category.show');
 Route::get('/animals/{animal:slug}', [AnimalController::class, 'show'])->name('animals.show');
@@ -65,6 +67,15 @@ Route::prefix('dashboard')
 
 /*
 |--------------------------------------------------------------------------
+| Farmers Routes (Survey Officers & Admin)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'survey_officer'])->group(function () {
+    Route::resource('farmers', FarmerController::class);
+});
+
+/*
+|--------------------------------------------------------------------------
 | Admin Routes
 |--------------------------------------------------------------------------
 */
@@ -104,11 +115,11 @@ Route::prefix('admin')
         Route::post('/reports/{report}/review', [Admin\ReportController::class, 'review'])->name('reports.review');
         Route::post('/reports/{report}/dismiss', [Admin\ReportController::class, 'dismiss'])->name('reports.dismiss');
 
-        // Field Officer management
-        Route::get('/field-officers', [Admin\FieldOfficerController::class, 'index'])->name('field_officers.index');
-        Route::get('/field-officers/create', [Admin\FieldOfficerController::class, 'create'])->name('field_officers.create');
-        Route::post('/field-officers', [Admin\FieldOfficerController::class, 'store'])->name('field_officers.store');
-        Route::post('/field-officers/{user}/ban', [Admin\FieldOfficerController::class, 'ban'])->name('field_officers.ban');
-        Route::post('/field-officers/{user}/unban', [Admin\FieldOfficerController::class, 'unban'])->name('field_officers.unban');
-        Route::delete('/field-officers/{user}', [Admin\FieldOfficerController::class, 'destroy'])->name('field_officers.destroy');
+        // Survey Officer management
+        Route::get('/survey-officers', [Admin\SurveyOfficerController::class, 'index'])->name('survey_officers.index');
+        Route::get('/survey-officers/create', [Admin\SurveyOfficerController::class, 'create'])->name('survey_officers.create');
+        Route::post('/survey-officers', [Admin\SurveyOfficerController::class, 'store'])->name('survey_officers.store');
+        Route::post('/survey-officers/{user}/ban', [Admin\SurveyOfficerController::class, 'ban'])->name('survey_officers.ban');
+        Route::post('/survey-officers/{user}/unban', [Admin\SurveyOfficerController::class, 'unban'])->name('survey_officers.unban');
+        Route::delete('/survey-officers/{user}', [Admin\SurveyOfficerController::class, 'destroy'])->name('survey_officers.destroy');
     });

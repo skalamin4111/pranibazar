@@ -28,11 +28,21 @@ class LoginController extends Controller
                 return back()->withErrors(['email' => 'Your account has been disabled.']);
             }
 
+            if (Auth::user()->isSurveyOfficer()) {
+                $request->session()->put('locale', 'bn');
+            }
+
             if (Auth::user()->isAdmin()) {
                 return redirect()->route('admin.dashboard');
             }
 
-            return redirect()->intended(route('dashboard.index'));
+            // Prevent non-admins from being redirected to admin routes via intended URL
+            $intended = session()->pull('url.intended', route('dashboard.index'));
+            if (str_contains($intended, '/admin')) {
+                $intended = route('dashboard.index');
+            }
+
+            return redirect($intended);
         }
 
         return back()->withErrors([

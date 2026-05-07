@@ -36,6 +36,7 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \App\Http\Middleware\SetLocalization::class,
         ],
 
         'api' => [
@@ -66,6 +67,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'admin' => \App\Http\Middleware\AdminMiddleware::class,
         'active' => \App\Http\Middleware\ActiveUserMiddleware::class,
-        'field_officer' => \App\Http\Middleware\FieldOfficerMiddleware::class,
+        'survey_officer' => \App\Http\Middleware\SurveyOfficerMiddleware::class,
     ];
 }

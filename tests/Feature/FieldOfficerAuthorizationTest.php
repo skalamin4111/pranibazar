@@ -23,13 +23,13 @@ class FieldOfficerAuthorizationTest extends TestCase
         $this->location = Location::create(['union_name' => 'Dumuria', 'ward' => '1']);
     }
 
-    public function test_field_officer_can_see_all_listings_in_dashboard()
+    public function test_survey_officer_only_sees_own_listings_in_dashboard()
     {
-        $fieldOfficer = User::create([
-            'name' => 'Field Officer',
+        $surveyOfficer = User::create([
+            'name' => 'Survey Officer',
             'email' => 'officer@test.com',
             'password' => bcrypt('password'),
-            'role' => 'field_officer',
+            'role' => 'survey_officer',
             'is_active' => true,
         ]);
 
@@ -42,7 +42,7 @@ class FieldOfficerAuthorizationTest extends TestCase
         ]);
 
         Animal::create([
-            'user_id' => $fieldOfficer->id,
+            'user_id' => $surveyOfficer->id,
             'category_id' => $this->category->id,
             'title' => 'Officer Animal',
             'price' => 1000,
@@ -59,12 +59,12 @@ class FieldOfficerAuthorizationTest extends TestCase
             'phone' => '456',
         ]);
 
-        $response = $this->actingAs($fieldOfficer)->get(route('dashboard.animals.index'));
+        $response = $this->actingAs($surveyOfficer)->get(route('dashboard.animals.index'));
 
         $response->assertStatus(200);
         $response->assertSee('Officer Animal');
-        $response->assertSee('Other Animal');
-        $response->assertSee('All Listings');
+        $response->assertDontSee('Other Animal');
+        $response->assertSee('My Listings');
     }
 
     public function test_regular_user_only_sees_own_listings_in_dashboard()

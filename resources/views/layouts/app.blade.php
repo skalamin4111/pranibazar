@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@yield('meta_description', 'QurbaniPosu – Bangladesh\'s trusted marketplace for Qurbani animals. Buy and sell Cow, Goat, Sheep, Camel easily.')">
-    <title>@yield('title', 'QurbaniPosu') | Qurbani Animal Marketplace</title>
+    <meta name="description" content="@yield('meta_description', 'PraniBazar – Bangladesh\'s trusted marketplace for Qurbani animals. Buy and sell Cow, Goat, Sheep, Camel easily.')">
+    <title>@yield('title', 'PraniBazar') | Qurbani Animal Marketplace</title>
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -215,7 +215,7 @@
 <nav class="navbar navbar-expand-lg sticky-top">
     <div class="container">
         <a class="navbar-brand" href="{{ route('home') }}">
-            🐄 Qurbani<span>Posu</span>
+            🐄 Prani<span>Bazar</span>
         </a>
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
             <span class="navbar-toggler-icon"></span>
@@ -223,10 +223,10 @@
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('home') ? 'active fw-semibold' : '' }}" href="{{ route('home') }}">Home</a>
+                    <a class="nav-link {{ request()->routeIs('home') ? 'active fw-semibold' : '' }}" href="{{ route('home') }}">{{ __('messages.home') }}</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Animals</a>
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">{{ __('messages.animals') }}</a>
                     <ul class="dropdown-menu">
                         @foreach(\App\Models\Category::where('is_active', true)->get() as $cat)
                         <li>
@@ -238,34 +238,47 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('search') }}">Browse All</a>
+                    <a class="nav-link" href="{{ route('search') }}">{{ __('messages.browse_all') }}</a>
                 </li>
             </ul>
 
             <div class="d-flex align-items-center gap-2">
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-translate"></i> {{ app()->getLocale() == 'bn' ? 'বাংলা' : 'English' }}
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item {{ app()->getLocale() == 'bn' ? 'active' : '' }}" href="{{ route('lang.switch', 'bn') }}">বাংলা (Bangla)</a></li>
+                        <li><a class="dropdown-item {{ app()->getLocale() == 'en' ? 'active' : '' }}" href="{{ route('lang.switch', 'en') }}">English</a></li>
+                    </ul>
+                </div>
                 @guest
-                    <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm">Login</a>
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Post Animal</a>
+                    <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm">{{ __('messages.login') }}</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">{{ __('messages.post_animal') }}</a>
                 @else
                     <a href="{{ route('dashboard.animals.create') }}" class="btn btn-primary btn-sm">
-                        <i class="bi bi-plus-lg"></i> Post Animal
+                        <i class="bi bi-plus-lg"></i> {{ __('messages.post_animal') }}
                     </a>
                     <div class="dropdown">
                         <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
                             <i class="bi bi-person-circle"></i> {{ auth()->user()->name }}
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="{{ route('dashboard.index') }}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
-                            <li><a class="dropdown-item" href="{{ route('dashboard.animals.index') }}"><i class="bi bi-list-ul me-2"></i>My Listings</a></li>
+                            <li><a class="dropdown-item" href="{{ route('dashboard.index') }}"><i class="bi bi-speedometer2 me-2"></i>{{ __('messages.dashboard') }}</a></li>
+                            <li><a class="dropdown-item" href="{{ route('dashboard.animals.index') }}"><i class="bi bi-list-ul me-2"></i>{{ __('messages.my_listings') }}</a></li>
                             @if(auth()->user()->isAdmin())
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item text-danger" href="{{ route('admin.dashboard') }}"><i class="bi bi-shield-check me-2"></i>Admin Panel</a></li>
+                            <li><a class="dropdown-item text-danger" href="{{ route('admin.dashboard') }}"><i class="bi bi-shield-check me-2"></i>{{ __('messages.admin_panel') }}</a></li>
+                            @endif
+                            @if(auth()->user()->isAdmin() || auth()->user()->isSurveyOfficer())
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{{ route('farmers.index') }}"><i class="bi bi-people me-2"></i>{{ __('messages.manage_farmers') }}</a></li>
                             @endif
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form action="{{ route('logout') }}" method="POST">
                                     @csrf
-                                    <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
+                                    <button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2"></i>{{ __('messages.logout') }}</button>
                                 </form>
                             </li>
                         </ul>
@@ -299,7 +312,7 @@
     <div class="container">
         <div class="row g-4">
             <div class="col-lg-4">
-                <div class="footer-brand mb-2">🐄 QurbaniPosu</div>
+                <div class="footer-brand mb-2">🐄 PraniBazar</div>
                 <p class="small">Bangladesh's trusted marketplace for Qurbani animals. Buy and sell Cow, Goat, Sheep & Camel safely.</p>
             </div>
             <div class="col-lg-2">
@@ -327,7 +340,7 @@
         <hr class="border-secondary mt-4">
         <div class="row">
             <div class="col-12 text-center small">
-                &copy; {{ date('Y') }} QurbaniPosu. All rights reserved.
+                &copy; {{ date('Y') }} PraniBazar. All rights reserved.
             </div>
         </div>
     </div>

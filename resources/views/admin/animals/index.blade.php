@@ -52,7 +52,7 @@
                             <small class="text-muted">{{ $animal->user->phone }}</small>
                         </td>
                         <td>
-                            @if($animal->user->isFieldOfficer())
+                            @if($animal->user->isSurveyOfficer())
                             <span class="badge bg-info-subtle text-info border border-info-subtle">
                                 <i class="bi bi-shield-check"></i> {{ $animal->user->name }}
                             </span>

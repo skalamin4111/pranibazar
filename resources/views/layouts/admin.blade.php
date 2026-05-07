@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin') | QurbaniPosu Admin</title>
+    <title>@yield('title', 'Admin') | PraniBazar Admin</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -175,48 +175,52 @@
         </div>
         <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
             🛡️ Admin Panel
-            <span class="badge bg-warning text-dark ms-1">QurbaniPosu</span>
+            <span class="badge bg-warning text-dark ms-1">PraniBazar</span>
         </a>
 
-        <div class="sidebar-section">Main</div>
+        <div class="sidebar-section">{{ __('messages.main') }}</div>
         <nav class="nav flex-column">
             <a href="{{ route('admin.dashboard') }}"
                 class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <i class="bi bi-speedometer2"></i> Dashboard
+                <i class="bi bi-speedometer2"></i> {{ __('messages.dashboard') }}
             </a>
         </nav>
 
-        <div class="sidebar-section">Management</div>
+        <div class="sidebar-section">{{ __('messages.management') }}</div>
         <nav class="nav flex-column">
             <a href="{{ route('admin.animals.index') }}"
                 class="nav-link {{ request()->routeIs('admin.animals.*') ? 'active' : '' }}">
-                <i class="bi bi-card-list"></i> Listings
+                <i class="bi bi-card-list"></i> {{ __('messages.listings') }}
             </a>
             <a href="{{ route('admin.users.index') }}"
                 class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
-                <i class="bi bi-people"></i> Users
+                <i class="bi bi-people"></i> {{ __('messages.users') }}
             </a>
-            <a href="{{ route('admin.field_officers.index') }}"
-                class="nav-link {{ request()->routeIs('admin.field_officers.*') ? 'active' : '' }}">
-                <i class="bi bi-shield-lock"></i> Field Officers
+            <a href="{{ route('admin.survey_officers.index') }}"
+                class="nav-link {{ request()->routeIs('admin.survey_officers.*') ? 'active' : '' }}">
+                <i class="bi bi-shield-lock"></i> {{ __('messages.survey_officers') }}
             </a>
             <a href="{{ route('admin.categories.index') }}"
                 class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
-                <i class="bi bi-tags"></i> Categories
+                <i class="bi bi-tags"></i> {{ __('messages.categories') }}
+            </a>
+            <a href="{{ route('farmers.index') }}"
+                class="nav-link {{ request()->routeIs('farmers.*') ? 'active' : '' }}">
+                <i class="bi bi-person-lines-fill"></i> {{ __('messages.farmer_seller') }}
             </a>
             <a href="{{ route('admin.reports.index') }}"
                 class="nav-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
-                <i class="bi bi-flag"></i> Reports
+                <i class="bi bi-flag"></i> {{ __('messages.reports') }}
             </a>
         </nav>
 
-        <div class="sidebar-section">Account</div>
+        <div class="sidebar-section">{{ __('messages.account') }}</div>
         <nav class="nav flex-column">
-            <a href="{{ route('home') }}" class="nav-link"><i class="bi bi-house"></i> View Site</a>
+            <a href="{{ route('home') }}" class="nav-link"><i class="bi bi-house"></i> {{ __('messages.view_site') }}</a>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button class="nav-link w-100 text-start bg-transparent border-0 text-danger">
-                    <i class="bi bi-box-arrow-right"></i> Logout
+                    <i class="bi bi-box-arrow-right"></i> {{ __('messages.logout') }}
                 </button>
             </form>
         </nav>
@@ -228,7 +232,19 @@
                 <i class="bi bi-list"></i>
             </button>
             <div class="fw-semibold me-auto">@yield('page-title', 'Admin Dashboard')</div>
-            <div class="text-muted small">Welcome, <strong>{{ auth()->user()->name }}</strong></div>
+            
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-translate"></i> {{ app()->getLocale() == 'bn' ? 'বাংলা' : 'English' }}
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item {{ app()->getLocale() == 'bn' ? 'active' : '' }}" href="{{ route('lang.switch', 'bn') }}">বাংলা (Bangla)</a></li>
+                        <li><a class="dropdown-item {{ app()->getLocale() == 'en' ? 'active' : '' }}" href="{{ route('lang.switch', 'en') }}">English</a></li>
+                    </ul>
+                </div>
+                <div class="text-muted small">Welcome, <strong>{{ auth()->user()->name }}</strong></div>
+            </div>
         </div>
 
         @if(session('success'))

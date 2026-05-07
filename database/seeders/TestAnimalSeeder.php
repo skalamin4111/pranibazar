@@ -12,7 +12,7 @@ class TestAnimalSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::where('email', 'admin@qurbaniposu.com')->first();
+        $admin = User::where('email', 'admin@pranibazar.com')->first();
         $categories = Category::all();
         $locations = Location::all();
 
@@ -25,7 +25,7 @@ class TestAnimalSeeder extends Seeder
                 'weight_kg' => 450,
                 'size' => 'Large',
                 'body_color' => 'Red',
-                'health_condition' => 'Excellent',
+                'health_condition' => 'Fattened',
                 'status' => 'approved',
                 'phone' => '01700000001',
             ],
@@ -37,7 +37,7 @@ class TestAnimalSeeder extends Seeder
                 'weight_kg' => 45,
                 'size' => 'Medium',
                 'body_color' => 'Black',
-                'health_condition' => 'Good',
+                'health_condition' => 'Medium',
                 'status' => 'approved',
                 'phone' => '01700000002',
             ],
@@ -49,7 +49,7 @@ class TestAnimalSeeder extends Seeder
                 'weight_kg' => 25,
                 'size' => 'Small',
                 'body_color' => 'White',
-                'health_condition' => 'Fair',
+                'health_condition' => 'Lean',
                 'status' => 'approved',
                 'phone' => '01700000003',
             ],
@@ -61,7 +61,7 @@ class TestAnimalSeeder extends Seeder
                 'weight_kg' => 800,
                 'size' => 'Extra Large',
                 'body_color' => 'Brown',
-                'health_condition' => 'Excellent',
+                'health_condition' => 'Fattened',
                 'status' => 'approved',
                 'phone' => '01700000004',
             ],

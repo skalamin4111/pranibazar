@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::table('animals', function (Blueprint $table) {
             $table->string('size')->nullable()->after('weight_kg');         // e.g. Small, Medium, Large
             $table->string('body_color')->nullable()->after('size');        // e.g. Black, White, Mixed
-            $table->string('health_condition')->nullable()->after('body_color'); // e.g. Excellent, Good, Fair
+            $table->string('health_condition')->nullable()->after('body_color'); // e.g. Lean, Medium, Fattened
         });
     }
 
